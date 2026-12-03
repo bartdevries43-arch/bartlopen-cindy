@@ -897,3 +897,64 @@ body {
 .ct-h { background: linear-gradient(140deg, var(--pastel-pink), color-mix(in srgb, var(--pastel-pink) 70%, #fff)); }
 @media (min-width: 620px) { .ct-tips { grid-template-columns: 1fr 1fr; gap: 10px 16px; } }
 @media (max-width: 340px) { .ct-hero { grid-template-columns: 1fr; } }
+
+/* ===== Design v7 · Cindy, zonsopgang (3 dec 2026) =====
+ * Sterk terug: een frisse zonsopgang. Lichter pruimpaars in plaats
+ * van bruin, met koraal, roze, goud en lila. Onderin de hero een kleurige
+ * zonsopgang boven de heuvels, met een slingerend bospad (haar trail-droom). */
+:root {
+  --bg-0: #1f1629;
+  --bg-1: #2c1f38;
+  --card: #3a2947;
+  --card-2: #4a3558;
+  --ink: #fff8f4;
+  --muted: #d6c3d3;
+  --line: rgba(255, 190, 210, 0.16);
+
+  --pastel-pink: #ffa07a;   /* koraal-perzik: hoofdkleur */
+  --pastel-blue: #ff7fb8;   /* roze */
+  --pastel-purple: #ffd36e; /* goud */
+  --magma: #ffa07a;
+  --volt-ink: #3a1406;
+
+  --dv-a: #ff9a6b;  /* koraal */
+  --dv-b: #ff7fb8;  /* roze */
+  --dv-c: #b99cff;  /* lila */
+
+  --z-herstel: #9de8c4;
+  --z-duur: #ffd36e;
+  --z-lang: #ff8fc0;
+  --z-vlot: #ff9a6b;
+  --z-tempo: #ffb38a;
+  --z-interval: #b99cff;
+}
+.zone-vlot { --zc: var(--z-vlot); }
+body {
+  background:
+    radial-gradient(90% 46% at 0% -6%, rgba(255, 154, 107, 0.36), transparent 62%),
+    radial-gradient(70% 42% at 104% 18%, rgba(255, 127, 184, 0.28), transparent 64%),
+    radial-gradient(80% 38% at 100% -4%, rgba(185, 156, 255, 0.26), transparent 60%),
+    radial-gradient(110% 55% at 6% 72%, rgba(255, 211, 110, 0.10), transparent 62%),
+    radial-gradient(120% 70% at 60% 118%, rgba(185, 156, 255, 0.30), transparent 62%),
+    linear-gradient(180deg, #3a2440 0%, var(--bg-1) 40%, var(--bg-0) 100%);
+  background-attachment: fixed;
+}
+/* Hero: zonsopgang in kleur, niet als silhouet */
+.hero { padding-bottom: 100px; }
+.hero::after {
+  height: 96px; opacity: 1;
+  background: url("zonsopgang.svg") center bottom / 100% 100% no-repeat;
+  -webkit-mask: none; mask: none;
+  border-radius: 0 0 var(--radius-xl, 30px) var(--radius-xl, 30px);
+}
+.hero-glow { background: radial-gradient(circle, rgba(255, 211, 110, 0.42), rgba(255, 127, 184, 0.22) 40%, transparent 68%); }
+.hero-kicker { color: var(--dv-a); }
+#goalText {
+  background: linear-gradient(100deg, #fff 0%, #ffe3d3 45%, #ffc2de 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-subgoal { position: relative; z-index: 1; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); background: linear-gradient(100deg, rgba(255, 154, 107, 0.22), rgba(255, 127, 184, 0.16) 60%, rgba(185, 156, 255, 0.18)); }
+.hero-subgoal span { color: var(--dv-a); }
+/* Knopjes en kaarten iets warmer */
+.week-card.is-current { box-shadow: 0 16px 40px rgba(255, 127, 184, 0.22), var(--shadow-md); }
+.stat-val { background: linear-gradient(110deg, #fff, #ffe0cf); -webkit-background-clip: text; background-clip: text; color: transparent; }

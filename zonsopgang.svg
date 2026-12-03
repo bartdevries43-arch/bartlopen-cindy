@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 96" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <radialGradient id="gloed" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd36e" stop-opacity="0.75"/>
+      <stop offset="0.45" stop-color="#ff9a6b" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#ff6fae" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="zon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff0b8"/>
+      <stop offset="1" stop-color="#ffb36b"/>
+    </linearGradient>
+    <linearGradient id="heuvelAchter" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b99cff"/>
+      <stop offset="1" stop-color="#d9a6ff"/>
+    </linearGradient>
+    <linearGradient id="heuvelMidden" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff7fb8"/>
+      <stop offset="1" stop-color="#ff9fc9"/>
+    </linearGradient>
+    <linearGradient id="heuvelVoor" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff9a6b"/>
+      <stop offset="0.6" stop-color="#ffb07a"/>
+      <stop offset="1" stop-color="#ff8f7a"/>
+    </linearGradient>
+  </defs>
+  <!-- gloed en opkomende zon -->
+  <circle cx="268" cy="52" r="46" fill="url(#gloed)"/>
+  <g stroke="#ffd36e" stroke-width="2" stroke-linecap="round" opacity="0.55">
+    <path d="M268 10 V18"/><path d="M236 22 L241 28"/><path d="M300 22 L295 28"/><path d="M222 44 H230"/><path d="M306 44 H314"/>
+  </g>
+  <circle cx="268" cy="54" r="20" fill="url(#zon)"/>
+  <!-- achterste heuvels -->
+  <path fill="url(#heuvelAchter)" fill-opacity="0.75" d="M0 96 V52 Q50 34 110 46 Q170 58 220 44 Q290 26 340 40 Q375 50 400 42 V96 Z"/>
+  <!-- middelste heuvels -->
+  <path fill="url(#heuvelMidden)" fill-opacity="0.85" d="M0 96 V66 Q60 52 130 62 Q200 72 250 60 Q320 46 400 62 V96 Z"/>
+  <!-- bomen op de middelste heuvel -->
+  <g fill="#c25b9a" fill-opacity="0.9">
+    <path d="M34 62 L41 44 L48 62 Z"/><rect x="40" y="62" width="2" height="4"/>
+    <path d="M50 61 L55 48 L60 61 Z"/>
+    <path d="M338 56 L345 38 L352 56 Z"/><rect x="344" y="56" width="2" height="4"/>
+    <path d="M354 57 L359 45 L364 57 Z"/>
+    <path d="M150 66 L154 56 L158 66 Z"/>
+  </g>
+  <!-- voorste heuvel met slingerend pad -->
+  <path fill="url(#heuvelVoor)" d="M0 96 V80 Q70 68 150 78 Q230 88 300 76 Q360 68 400 76 V96 Z"/>
+  <path d="M200 96 C214 90 236 88 244 84 C252 80 262 79 276 78" fill="none" stroke="#fff3d6" stroke-opacity="0.85" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="1 6"/>
+  <!-- vogeltjes -->
+  <g fill="none" stroke="#fff3d6" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round">
+    <path d="M96 20 q4 -4 8 0 q4 -4 8 0"/>
+    <path d="M118 30 q3 -3 6 0 q3 -3 6 0"/>
+  </g>
+</svg>
