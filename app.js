@@ -1,10 +1,9 @@
 /* ================================================================== *
- *  Cindy, Run Coach · sterk terug, met een stevige opbouw
- *  Week 1-5 (vanaf ma 26 okt 2026): opbouw richting 25 km. Daarna een lichte blessure (bilspier), app noemt geen lichaamsdeel.
- *  Week 6-13 (30 nov 2026 t/m 24 jan 2027): 3x per week sterk opbouwen, eerst korte
- *  loopjes op 7:00/km, dan naar 5 en 10 km. Vanaf week 10 één vlot stuk per week,
- *  nooit sneller dan 6:00/km. Geen intervallen. Finale: 10 km op za 23 januari.
- *  Gebouwd op de hoofdapp van Kim. Alles lokaal in de browser.
+ *  Cindy, Run Coach · Sterk terug
+ *  8 weken (ma 30 nov 2026 t/m 24 jan 2027): week 1 twee loopjes, daarna 3x
+ *  per week rustig (7:00/km) via 5 km naar 10 km. Vanaf week 5 één vlot stuk,
+ *  nooit sneller dan 6:00/km. Geen intervallen. Finale: 10 km op za 23 jan.
+ *  Het oude schema (okt-nov) is eruit; opslag nu onder cindy.log.v2.
  * ================================================================== */
 
 const CONFIG = {
@@ -22,8 +21,8 @@ const CONFIG = {
   appName:    "Sterk terug",
   runner:     "Cindy",
   goal:       "Sterk terug naar 10 km",
-  startDate:  new Date(2026, 9, 26),
-  storeKey:   "cindy.log.v1",
+  startDate:  new Date(2026, 10, 30),
+  storeKey:   "cindy.log.v2",   /* v1 = het oude schema (okt-nov), bewust niet overnemen */
   coachName:  "Coach Bart",
   coachHandle:"@bartlopen",
   coachPhoto: "coach.jpg",
@@ -35,7 +34,7 @@ const RUNNER = CONFIG.runner;
 const GOAL = CONFIG.goal;
 const START_DATE = CONFIG.startDate;
 const STORE_KEY = CONFIG.storeKey;
-const TOTAL_WEEKS = 13;
+const TOTAL_WEEKS = 8;
 const UNIT = CONFIG.unit === "min" ? "min" : "km";
 const UNIT_LABEL = UNIT;
 const nlNum = (v) => String(v).replace(".", ",");
@@ -47,9 +46,6 @@ const ZONES = [
   { key: "duur",     name: "Rustig",         pace: "rond 7:00",          info: "RPE 3-4 · praten kan makkelijk" },
   { key: "lang",     name: "Langste loop",   pace: "7:00–7:20",          info: "RPE 3-4 · tijd op de benen" },
   { key: "vlot",     name: "Vlot",           pace: "6:00–6:20",          info: "RPE 5-6 · lekker doorlopen, nooit sneller dan 6:00" },
-  /* Alleen nog voor de trainingen van vóór de blessure (week 2-6): niet in het overzicht. */
-  { key: "tempo",    name: "Tempo",          pace: "6:25–6:45",          info: "RPE 6-7 · stevig, korte zinnen", oud: true },
-  { key: "interval", name: "Snel",           pace: "6:00–6:20",          info: "RPE 8 · kort en snel, nooit sprinten", oud: true },
 ];
 const zoneByKey = Object.fromEntries(ZONES.map((z) => [z.key, z]));
 
@@ -122,87 +118,13 @@ const don = (o) => ({ day: "do", dayLabel: "Donderdag", kind: KIND_BY_ZONE[o.zon
 const za  = (o) => ({ day: "za", dayLabel: "Zaterdag",  kind: KIND_BY_ZONE[o.zone], ...o });
 
 const PLAN = [
-  /* ---------- Fase 1 · Slim opbouwen ---------- */
-  { week: 1, dates: "26 okt–1 nov", phase: "Fase 1 · Slim opbouwen", note: "We beginnen bewust rustig. Je kunt al 10 km, maar je lichaam moet wennen aan vaker lopen. Liever te makkelijk dan te zwaar.", sessions: [
-    di({ zone: "duur", km: 6, title: "Rustig instappen", goal: "Lekker beginnen, niets forceren", why: "Je kunt al 10 km, en juist daarom begint dit schema bewust rustig. Je longen zijn snel, je pezen en gewrichten hebben meer tijd nodig. Rustig opbouwen is hier de snelste weg naar 25 km.", blocks: [
-      "6 km op 7:20–8:00/km",
-      "Rustig betekent: je kunt nog praten",
-      "Wandelen tussendoor mag altijd",
-    ] }),
-    don({ zone: "duur", km: 6, title: "Rustig lopen, daarna kracht", goal: "Eerst lopen, dan je krachttraining", blocks: [
-      "6 km op 7:20–8:00/km",
-      "Loop eerst en doe daarna je krachttraining, dan zijn je benen fris voor het lopen",
-    ] }),
-    za({ zone: "lang", km: 11, title: "Je eerste lange zaterdag", goal: "Net iets verder dan je al kunt", blocks: [
-      "11 km op 7:30–8:15/km",
-      "Rustig starten, het tempo maakt niet uit",
-      "Voelt iets niet lekker? Wandel even en loop rustig verder",
-    ] }),
-  ]},
-  { week: 2, dates: "2–8 nov", phase: "Fase 1 · Slim opbouwen", note: "Dinsdag je eerste tempoblokjes. Zaterdag loop je verder dan je ooit liep: 13 km.", sessions: [
-    di({ zone: "tempo", km: 7, title: "Eerste tempoblokjes", goal: "Even voelen hoe stevig voelt", blocks: [
-      "2 km rustig inlopen",
-      "3× 4 min op 6:25–6:45/km, met 2 min rustig ertussen",
-      "Rustig uitlopen tot 7 km",
-      "Stevig is niet hard: je kunt nog korte zinnen zeggen",
-    ] }),
-    don({ zone: "duur", km: 6, title: "Rustig doorlopen", goal: "Basis, daarna kracht", blocks: ["6 km op 7:20–8:00/km"] }),
-    za({ zone: "lang", km: 13, title: "Lange loop, iets verder", goal: "13 km, je nieuwe record", blocks: [
-      "13 km op 7:30–8:15/km",
-      "Neem wat te drinken mee",
-    ] }),
-  ]},
-  { week: 3, dates: "9–15 nov", phase: "Fase 1 · Slim opbouwen", note: "Zaterdag je eerste 15 km! Neem drinken en iets te eten mee, en wandel gerust bij een drinkmoment.", sessions: [
-    di({ zone: "interval", km: 7, title: "Snelle blokjes", goal: "Je benen sneller laten draaien", blocks: [
-      "2 km rustig inlopen",
-      "6× 2 min op 6:00–6:20/km, met 2 min rustig ertussen",
-      "Rustig uitlopen tot 7 km",
-      "Snel is niet sprinten: houd elk blokje even snel",
-    ] }),
-    don({ zone: "duur", km: 7, title: "Rustig doorlopen", goal: "Basis, daarna kracht", blocks: ["7 km op 7:20–8:00/km"] }),
-    za({ zone: "lang", km: 15, title: "🎉 Je eerste 15 km", goal: "Een mooie mijlpaal", blocks: [
-      "15 km op 7:30–8:15/km",
-      "Drink onderweg en eet na een uur iets",
-      "Wandelen bij een drinkmoment is prima",
-    ] }),
-  ]},
-  { week: 4, dates: "16–22 nov", phase: "Fase 1 · Slim opbouwen", recovery: true, note: "Rustweek: korter lopen en sterker worden. Dinsdag test je je snelheid met een 5 km tijdrit.", sessions: [
-    di({ zone: "tempo", km: 7, title: "⏱️ 5 km tijdrit", goal: "Waar sta je nu?", why: "Deze tijdrit laat zien hoe snel je nu bent. Daarmee kunnen we je tempo's straks precies goed zetten, en zien we hoe ver je van die 52 minuten op de 10 km af zit.", blocks: [
-      "1 km rustig inlopen plus 3 korte versnellingen",
-      "5 km zo vlot als je vandaag eerlijk kunt",
-      "Start rustiger dan je wil, de eerste kilometer voelt altijd makkelijk",
-      "1 km rustig uitlopen",
-      "Vul je tijd in, dan kijkt Coach Bart mee",
-    ] }),
-    don({ zone: "herstel", km: 5, title: "Heel rustig herstellen", goal: "Bijkomen van je tijdrit", blocks: ["5 km langzamer dan 8:00/km"] }),
-    za({ zone: "lang", km: 12, title: "Rustweek: ontspannen lange loop", goal: "Korter, en lekker genieten", why: "Rustweek: je lange loop is deze week korter. Je wordt sterker tijdens het herstellen, en je lichaam krijgt de tijd om bij te komen.", blocks: ["12 km op 7:30–8:15/km"] }),
-  ]},
-
-  /* ---------- Fase 2 · Langer worden (vóór de blessure) ---------- */
-  { week: 5, dates: "23–29 nov", phase: "Fase 2 · Langer worden", note: "Na de rustweek gaan we weer verder. Zaterdag 17 km, en probeer eens een bospad of de duinen.", sessions: [
-    di({ zone: "tempo", km: 8, title: "Langere tempoblokken", goal: "Langer stevig volhouden", blocks: [
-      "2 km rustig inlopen",
-      "2× 10 min op 6:25–6:45/km, met 3 min rustig ertussen",
-      "Rustig uitlopen tot 8 km",
-    ] }),
-    don({ zone: "duur", km: 7, title: "Rustig doorlopen", goal: "Basis, daarna kracht", blocks: ["7 km op 7:20–8:00/km"] }),
-    za({ zone: "lang", km: 17, title: "Lange loop: op naar 17 km", goal: "Tijd op je benen", blocks: [
-      "17 km op 7:30–8:15/km",
-      "Eet elke 30 tot 40 min iets, drink onderweg",
-      "Loop hem eens op een bospad of door de duinen, goede oefening voor je trail later",
-    ] }),
-  ]},
-  /* ---------- Fase 3 · Sterke basis ---------- */
-  { week: 6, dates: "30 nov–6 dec", phase: "Fase 3 · Sterke basis", note: "Een nieuwe opbouw, en die maken we sterk. Drie korte loopjes op 7:00 per km. Liever te makkelijk dan te zwaar.", sessions: [
-    di({ zone: "duur", km: 3, title: "Proefrondje", goal: "Lekker beginnen", why: "Een nieuwe opbouw, en die doen we slim. We beginnen kort en rustig. Je conditie is er nog, je spieren en pezen hebben wat tijd nodig om weer te wennen. Rustig terugkomen is de snelste weg naar die 10 km.", blocks: [
+  /* ---------- Fase 1 · Sterke basis ---------- */
+  { week: 1, dates: "30 nov–6 dec", phase: "Fase 1 · Sterke basis", note: "Een nieuwe opbouw, en die maken we sterk. Deze week twee korte loopjes op 7:00 per km, vanaf volgende week drie. Liever te makkelijk dan te zwaar.", sessions: [
+    don({ zone: "duur", km: 3, title: "Proefrondje", goal: "Lekker beginnen", why: "Een nieuwe opbouw, en die doen we slim. We beginnen kort en rustig. Je conditie is er nog, je spieren en pezen wennen weer aan het lopen. Zo bouw je een basis waar je lang plezier van hebt.", blocks: [
       "2 min stevig wandelen om warm te worden",
       "3 km rustig op 7:00/km",
       "Vlak parcours, geen heuvels of trappen. Korte, lichte pasjes",
       "Voelt iets niet lekker? Wandel rustig naar huis, morgen is er weer een dag",
-    ] }),
-    don({ zone: "duur", km: 3, title: "Rustig, daarna kracht", goal: "Kort lopen, dan je krachttraining", blocks: [
-      "3 km rustig op 7:00/km",
-      "Daarna je krachttraining. Rustig en gecontroleerd",
     ] }),
     za({ zone: "duur", km: 4, title: "Iets verder, nog steeds kort", goal: "4 km, rustig en ontspannen", blocks: [
       "4 km rustig op 7:00/km",
@@ -210,7 +132,7 @@ const PLAN = [
       "Check morgenochtend hoe het voelt: stijver dan normaal? Laat het Coach Bart weten",
     ] }),
   ]},
-  { week: 7, dates: "7–13 dec", phase: "Fase 3 · Sterke basis", note: "Zelfde rustige tempo, een stukje verder. Zaterdag loop je weer 5 km.", sessions: [
+  { week: 2, dates: "7–13 dec", phase: "Fase 1 · Sterke basis", note: "Zelfde rustige tempo, een stukje verder. Zaterdag loop je weer 5 km.", sessions: [
     di({ zone: "duur", km: 4, title: "Rustig 4 km", goal: "Wennen aan iets verder", blocks: [
       "4 km rustig op 7:00/km",
       "Voelt iets niet lekker? Wandel rustig naar huis, morgen is er weer een dag",
@@ -225,7 +147,7 @@ const PLAN = [
       "Voelt iets niet lekker? Wandel rustig naar huis, morgen is er weer een dag",
     ] }),
   ]},
-  { week: 8, dates: "14–20 dec", phase: "Fase 3 · Sterke basis", note: "Gaat het lekker? Dan groeit de zaterdag naar 6 km.", sessions: [
+  { week: 3, dates: "14–20 dec", phase: "Fase 1 · Sterke basis", note: "Gaat het lekker? Dan groeit de zaterdag naar 6 km.", sessions: [
     di({ zone: "duur", km: 4, title: "Rustig doorlopen", goal: "Basis", blocks: ["4 km rustig op 7:00/km"] }),
     don({ zone: "duur", km: 5, title: "Rustig, daarna kracht", goal: "Lopen, dan sterker worden", blocks: [
       "5 km rustig op 7:00/km",
@@ -237,14 +159,14 @@ const PLAN = [
       "Voelt iets niet lekker? Wandel rustig naar huis, morgen is er weer een dag",
     ] }),
   ]},
-  { week: 9, dates: "21–27 dec", phase: "Fase 3 · Sterke basis", recovery: true, note: "Kerst en een rustweek: iets korter, zodat je spieren en pezen kunnen bijkomen. Daarna gaan we naar 10 km.", sessions: [
+  { week: 4, dates: "21–27 dec", phase: "Fase 1 · Sterke basis", recovery: true, note: "Kerst en een rustweek: iets korter, zodat je spieren en pezen kunnen bijkomen. Daarna gaan we naar 10 km.", sessions: [
     di({ zone: "herstel", km: 4, title: "Heel rustig", goal: "Los en makkelijk", blocks: ["4 km heel rustig op 7:15–7:45/km"] }),
     don({ zone: "duur", km: 4, title: "Rustig kerstrondje", goal: "Lekker luchtig", blocks: ["4 km rustig op 7:00/km", "Geen krachttraining deze week? Ook goed, het is kerst"] }),
     za({ zone: "lang", km: 5, title: "Ontspannen 5 km", goal: "Genieten, en voelen hoe het gaat", why: "Rustweek: korter lopen, zodat je lichaam kan bijkomen van de opbouw. Hier word je juist sterker van. Voelt alles na deze week goed? Dan zijn we klaar voor de laatste stap naar 10 km.", blocks: ["5 km rustig op 7:00/km"] }),
   ]},
 
-  /* ---------- Fase 4 · Op naar 10 km ---------- */
-  { week: 10, dates: "28 dec–3 jan", phase: "Fase 4 · Op naar 10 km", note: "Je lichaam is weer gewend. Nu mag er één keer per week een vlot stuk in, en de zaterdag groeit door naar 7 km.", sessions: [
+  /* ---------- Fase 2 · Op naar 10 km ---------- */
+  { week: 5, dates: "28 dec–3 jan", phase: "Fase 2 · Op naar 10 km", note: "Je lichaam is weer gewend. Nu mag er één keer per week een vlot stuk in, en de zaterdag groeit door naar 7 km.", sessions: [
     di({ zone: "vlot", km: 5, title: "Rustig met een vlot einde", goal: "Even weer wat vaart voelen", blocks: [
       "4 km rustig op 7:00/km",
       "Laatste 1 km vlot op 6:00–6:20/km",
@@ -258,7 +180,7 @@ const PLAN = [
       "Voelt iets niet lekker? Wandel rustig naar huis, morgen is er weer een dag",
     ] }),
   ]},
-  { week: 11, dates: "4–10 jan", phase: "Fase 4 · Op naar 10 km", note: "Dinsdag een langer vlot stuk in het midden. Zaterdag 8 km.", sessions: [
+  { week: 6, dates: "4–10 jan", phase: "Fase 2 · Op naar 10 km", note: "Dinsdag een langer vlot stuk in het midden. Zaterdag 8 km.", sessions: [
     di({ zone: "vlot", km: 6, title: "Vlot stuk in het midden", goal: "2 km lekker doorlopen", blocks: [
       "2 km rustig op 7:00/km",
       "2 km vlot op 6:00–6:20/km",
@@ -271,7 +193,7 @@ const PLAN = [
       "Voelt iets niet lekker? Wandel rustig naar huis, morgen is er weer een dag",
     ] }),
   ]},
-  { week: 12, dates: "11–17 jan", phase: "Fase 4 · Op naar 10 km", note: "Bijna! Zaterdag 9 km, je laatste stap voor de 10.", sessions: [
+  { week: 7, dates: "11–17 jan", phase: "Fase 2 · Op naar 10 km", note: "Bijna! Zaterdag 9 km, je laatste stap voor de 10.", sessions: [
     di({ zone: "vlot", km: 6, title: "Langer vlot", goal: "3 km lekker doorlopen", blocks: [
       "1,5 km rustig op 7:00/km",
       "3 km vlot op 6:00–6:20/km",
@@ -285,7 +207,7 @@ const PLAN = [
       "Voelt iets niet lekker? Wandel rustig naar huis, morgen is er weer een dag",
     ] }),
   ]},
-  { week: 13, dates: "18–24 jan", phase: "Fase 4 · Op naar 10 km", finish: true, raceLabel: "🎉 Sterk terug", raceSub: "10 km, sterk en ontspannen", note: "Dit is je week! Doordeweeks lekker licht, en zaterdag loop je weer 10 km.", sessions: [
+  { week: 8, dates: "18–24 jan", phase: "Fase 2 · Op naar 10 km", finish: true, raceLabel: "🎉 Sterk terug", raceSub: "10 km, sterk en ontspannen", note: "Dit is je week! Doordeweeks lekker licht, en zaterdag loop je weer 10 km.", sessions: [
     di({ zone: "duur", km: 5, title: "Los en licht", goal: "Benen fris houden", blocks: [
       "5 km rustig op 7:00/km",
       "Deze week geen zware krachttraining meer",
@@ -312,7 +234,7 @@ const INFO = [
   { icon: "🎯", title: "Je doel", items: [
     "Sterk terug naar 10 km, op zaterdag 23 januari.",
     "Het tempo is bewust laag: rustig is 7:00 per km. Zo krijgen je spieren en pezen de tijd.",
-    "Vanaf week 10 mag er één keer per week een vlot stuk in, nooit sneller dan 6:00 per km.",
+    "Vanaf week 5 mag er één keer per week een vlot stuk in, nooit sneller dan 6:00 per km.",
     "Nog even geen intervallen. Die komen terug als je lichaam er klaar voor is.",
     "Je 25 km en die 50 km trail lopen niet weg. Eerst sterk terug, dan weer verder.",
   ]},
@@ -323,7 +245,7 @@ const INFO = [
     "Kan een week niet? Schuif alles een week op met de knop bij het schema, of zet een vakantie in je planning.",
   ]},
   { icon: "🗓️", title: "Zo werkt je week", items: [
-    "Dinsdag: rustig lopen. Vanaf week 10 met een vlot stuk erin.",
+    "Dinsdag: rustig lopen. Vanaf week 5 met een vlot stuk erin.",
     "Donderdag: rustig lopen. Daarna je krachttraining.",
     "Zaterdag: je langste loop van de week.",
     "Een vierde loop is nu niet nodig. Fietsen of zwemmen mag wel, als het lekker voelt.",
@@ -352,8 +274,8 @@ const INFO = [
   ]},
 ];
 
-/* Trainingen van de nieuwe opbouw (vanaf week 6), voor de nieuwe badges. */
-const naStart = () => flatSessions.filter((x) => x.week >= 6 && log[sid(x.week, x.day)]?.done);
+/* Afgevinkte trainingen, voor de badges. */
+const naStart = () => flatSessions.filter((x) => log[sid(x.week, x.day)]?.done);
 function pijnvrijReeks() {
   let run = 0, best = 0;
   naStart().forEach((x) => {
@@ -365,9 +287,6 @@ function pijnvrijReeks() {
 const BADGES = [
   { id: "first",    icon: "👟", name: "Begonnen",        desc: "1 training afgevinkt",    test: (s) => s.done >= 1 },
   { id: "week",     icon: "✅", name: "Week compleet",   desc: "Een hele week afgerond",  test: (s) => s.fullWeeks >= 1 },
-  { id: "tien",     icon: "🔟", name: "Dubbele cijfers", desc: "10 km in één training",   test: (s) => s.maxDist >= 10 },
-  { id: "tijdrit",  icon: "⏱️", name: "Getest",          desc: "5 km tijdrit gelopen",    test: (s) => s.tijdritDone },
-  { id: "vijftien", icon: "🌼", name: "Vijftien",        desc: "15 km in één training",   test: (s) => s.maxDist >= 15 },
   { id: "terug",    icon: "🌱", name: "Nieuwe start",    desc: "Eerste loop van je opbouw",  test: () => naStart().length >= 1 },
   { id: "vijf",     icon: "🖐️", name: "Weer 5 km",       desc: "5 km in je nieuwe opbouw",         test: () => naStart().some((x) => x.km >= 5) },
   { id: "pijnvrij", icon: "💚", name: "Soepel",          desc: "3 keer op rij nergens last", test: () => pijnvrijReeks() >= 3 },
@@ -473,8 +392,7 @@ const flatSessions = PLAN.flatMap((w) => w.sessions.map((s) => ({ ...s, week: w.
 const totalSessions = flatSessions.length;
 const LAST_SESSION = flatSessions[flatSessions.length - 1];
 /* Vaste ankers, zodat behaalde badges niet verschuiven als er weken bijkomen. */
-const TIJDRIT_SESSION = { week: 4, day: "di" }; /* 5 km tijdrit, 17 nov */
-const TIEN_SESSION = { week: 13, day: "za" };   /* 10 km, sterk terug, 23 jan */
+const TIEN_SESSION = { week: 8, day: "za" };   /* 10 km, sterk terug, 23 jan */
 const DAY_OFFSET = { ma: 0, di: 1, wo: 2, do: 3, vr: 4, za: 5, zo: 6, d1: 0, d2: 2, d3: 4, d4: 6 };
 
 const escapeHtml = (value = "") => String(value)
@@ -571,8 +489,8 @@ function computeStats() {
     if (w.sessions.every((s) => log[sid(w.week, s.day)]?.done)) fullWeeks++;
   });
   const klaar = (a) => !!log[sid(a.week, a.day)]?.done;
-  const tijdritDone = klaar(TIJDRIT_SESSION), tienDone = klaar(TIEN_SESSION);
-  return { done, total: totalSessions, km, maxDist, maxTime, bestPace, secs, raceDone, tijdritDone, tienDone, streak, fullWeeks };
+  const tienDone = klaar(TIEN_SESSION);
+  return { done, total: totalSessions, km, maxDist, maxTime, bestPace, secs, raceDone, tienDone, streak, fullWeeks };
 }
 
 function currentWeek() {
